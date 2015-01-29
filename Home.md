@@ -1,5 +1,7 @@
 Welcome to the qpm wiki!
 
 * [[Overview]]
-* [[Use Supervisor to generate multi-process programs]]
+* [[Use Process to create a PHP daemon]]
+* [[Use Supervisor to write multi-process programs]]
+* [[Use Pidfile]]
 * [[The Supervisor configuration reference]]
