@@ -1,3 +1,3 @@
 Welcome to the qpm wiki!
-[[Overview]]
-[[Use Supervisor to generate multi-process programs]]
+*[[Overview]]
+*[[Use Supervisor to generate multi-process programs]]
