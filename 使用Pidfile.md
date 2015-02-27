@@ -22,4 +22,4 @@ Fatal error: Uncaught exception 'qpm\pidfile\Exception' with message 'process ex
      echo $man->getProcess()->getPid();
     ?>
 如果pid文件不存在或为空，则会抛出异常。
-注意：getProcess方法获取的对象，并不确保进程存活。后续版本会改进这里的检测。
+注意：getProcess方法获取的对象，并不100%确保是原进程。后续版本会改进这里的检测。
