@@ -16,10 +16,12 @@
 Fatal error: Uncaught exception 'qpm\pidfile\Exception' with message 'process exists, no need to start a new one' in .../qpm/pidfile/Manager.php:41
 
 此外，qpm\pid\Manager 还有getProcess 方法。
+
     #pid_check.php
     <?php
      $man = new Manager(__DIR__.'/pid_main.php.pid');
      echo $man->getProcess()->getPid();
     ?>
+
 如果pid文件不存在或为空，则会抛出异常。
 注意：getProcess方法获取的对象，并不100%确保是原进程。后续版本会改进这里的检测。
