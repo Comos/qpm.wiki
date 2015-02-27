@@ -12,7 +12,7 @@
 * maxRestartTimes integer 最大重启次数, 和withInSeconds配合使用。
 * withInSeconds integer 和maxRestartTimes，指示master进程在约定的时间内最大的重启次数。
 
-**例子**
+**例子1**
 
     <?php
     //保持3个子进程并发，在子进程中执行justDoIt 函数
@@ -20,7 +20,7 @@
     $sup = qpm\supervisor\Supervisor::oneForOne($config);
     $sup->start();
 
-
+**例子2**
     <?php
     //保持5个子进程并发，在子进程中执行 Foo::run()
     //10秒内最多允许重启100次，否则主进程将异常退出
