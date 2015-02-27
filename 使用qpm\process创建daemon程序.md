@@ -17,7 +17,7 @@ Daemon程序又称为守护进程，特点是在后台持续运行，不与控�
 3、子进程转入后台运行；
 4、父进程退出，子进程继续在后台运行。
 
-使用QPM实现如下()：
+使用QPM实现如下(例程见：[qpm_simple_daemon.php](https://github.com/Comos/qpm/blob/master/examples/qpm_simple_daemon.php))
 
     require_once 'qpm/process/Process.php';
     use qpm\process\Process as Process;
