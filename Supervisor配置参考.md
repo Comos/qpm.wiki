@@ -3,7 +3,9 @@
 不同的模式对应着不同的工厂方法，例如OneForOne的创建方法是 qpm\supervisor\Supervisor::oneForOne($config);
 # OneForOne
 **方法** qpm\supervisor\Supervisor::oneForOne($config)
+
 **使用场景** 所有的子进程都使用同一个回调函数或Runnable类。
+
 **参数**
 * runnableCallback 在子进程执行的回调
 * quantity 并发数量
