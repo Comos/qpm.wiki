@@ -20,7 +20,16 @@ Supervisor 是监控者的意思，QPM中的Supervisor 用于帮助开发者快�
                 sleep(1);
         }
     };
-    //准备supervisor配置：执行子进程任务函数 和 子进程数量。
+    //准备supervisor配置：执行子进程任务函数 和 并发的子进程数量。
     $config = ['runnableCallback'=>$run, 'quantity'=>3];
     //创建Supervisor并启动。
     qpm\supervisor\Supervisor::oneForOne($config)->start();
+
+产生的进程树如下：
+
+        \-+= 37063 php one_for_one_supervision.php
+          |--- 37064 php one_for_one_supervision.php
+          |--- 37065 php one_for_one_supervision.php
+          \--- 37066 php one_for_one_supervision.php
+
+每个子进程执行10秒后退出，父进程会重新派生新的子进程。
