@@ -6,10 +6,30 @@
 
 **使用场景** 所有的子进程都使用同一个回调函数或Runnable类。
 
-**参数**
-* runnableCallback 在子进程执行的回调
-* quantity 并发数量
+**字段**
+* ＊runnableCallback 或 runnableClass string runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
+* quantity integer 默认1 并发数量。
+* maxRestartTimes integer 最大重启次数, 和withInSeconds配合使用。
+* withInSeconds integer 和maxRestartTimes，指示master进程在约定的时间内最大的重启次数。
+
+**例子**
+
+    <?php
+    //保持3个子进程并发，在子进程中执行justDoIt 函数
+    $config = ['runnableCallback' => 'justDoIt', 'quantity' => 3];
+    $sup = qpm\supervisor\Supervisor::oneForOne($config);
+    $sup->start();
+
+    <?php
+    //保持5个子进程并发，在子进程中执行 Foo::run()
+    //10秒内最多允许重启100次，否则主进程将异常退出
+    $config = ['runnableClass' => 'Foo', 'quantity' => 5, 'maxRestartTimes'=>100, 'withInSeconds'=>10];
+    $sup = qpm\supervisor\Supervisor::oneForOne($config);
+    $sup->start();
 
 # MultiGroupOneForOne
+**方法** qpm\supervisor\Supervisor::oneForOne($config)
+**使用场景** MultiGroupOneForOne是OneForOne的升级版，可管理多组OneForOne的进程。
+MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
 
 # TaskFactoryMode
