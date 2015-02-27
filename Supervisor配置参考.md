@@ -20,6 +20,7 @@
     $sup = qpm\supervisor\Supervisor::oneForOne($config);
     $sup->start();
 
+
     <?php
     //保持5个子进程并发，在子进程中执行 Foo::run()
     //10秒内最多允许重启100次，否则主进程将异常退出
