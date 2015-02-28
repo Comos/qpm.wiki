@@ -10,9 +10,7 @@ qpm\supervisor\Supervisor::oneForOne($config)
 
 ##配置字段
 * ＊runnableCallback 或 runnableClass. 
-
     类型 callable 或 qpm\process\Runnable
-
     runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
 
 * quantity
@@ -55,3 +53,8 @@ MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
 **使用场景** 每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
 **配置字段**
 *factoryMethod callable 用于生成任务对象 或 callable的工厂方法。
+    factoryMethod 返回值可以是 qpm\process\Runnable 或 callable
+* quantity
+    类型 integer
+    默认1
+    并发数量。
