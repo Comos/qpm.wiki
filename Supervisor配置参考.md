@@ -8,12 +8,13 @@
 
 **配置字段**
 * ＊runnableCallback 或 runnableClass. 
-  －类型 callable 或 qpm\process\Runnable
-  －runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
+
+    类型 callable 或 qpm\process\Runnable
+    runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
 * quantity
-  －类型 integer
-  －默认1
-  －并发数量。
+    类型 integer
+    默认1
+    并发数量。
 * maxRestartTimes
   类型 integer
   最大重启次数, 和withInSeconds配合使用。
