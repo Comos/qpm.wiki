@@ -6,11 +6,20 @@
 
 **使用场景** 所有的子进程都使用同一个回调函数或Runnable类。
 
-**字段**
-* ＊runnableCallback 或 runnableClass string runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
-* quantity integer 默认1 并发数量。
-* maxRestartTimes integer 最大重启次数, 和withInSeconds配合使用。
-* withInSeconds integer 和maxRestartTimes，指示master进程在约定的时间内最大的重启次数。
+**配置字段**
+* ＊runnableCallback 或 runnableClass. 
+  类型 callable 或 qpm\process\Runnable
+  runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
+* quantity
+  类型 integer
+  默认1
+  并发数量。
+* maxRestartTimes
+  类型 integer
+  最大重启次数, 和withInSeconds配合使用。
+* withInSeconds
+  类型 integer
+  和maxRestartTimes，指示master进程在约定的时间内最大的重启次数。
 
 **例子1**
 
@@ -35,3 +44,9 @@
 MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
 
 # TaskFactoryMode
+任务工厂模式，任务由指定的工厂方法产生。
+
+**方法** qpm\supervisor\Supervisor::taskFactoryMode($config)
+**使用场景** 每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
+**配置字段**
+*factoryMethod callable 用于生成任务对象 或 callable的工厂方法。
