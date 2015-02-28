@@ -2,15 +2,19 @@
 不同的模式可以建立起不同的进程树组合，子进程的重启，并发控制的策略都各不相同，以适应不同的应用场景。
 不同的模式对应着不同的工厂方法，例如OneForOne的创建方法是 qpm\supervisor\Supervisor::oneForOne($config);
 # OneForOne
-**方法** qpm\supervisor\Supervisor::oneForOne($config)
+##方法
+qpm\supervisor\Supervisor::oneForOne($config)
 
-**使用场景** 所有的子进程都使用同一个回调函数或Runnable类。
+##使用场景
+所有的子进程都使用同一个回调函数或Runnable类。
 
-**配置字段**
+##配置字段
 * ＊runnableCallback 或 runnableClass. 
 
     类型 callable 或 qpm\process\Runnable
+
     runnableCallback是在子进程执行实际任务的回调。runnableClass在子进程种执行实际任务的类，和runnableCallback二选一。
+
 * quantity
     类型 integer
     默认1
