@@ -42,16 +42,20 @@ qpm\supervisor\Supervisor::oneForOne($config)
     $sup->start();
 
 # MultiGroupOneForOne
-**方法** qpm\supervisor\Supervisor::oneForOne($config)
-**使用场景** MultiGroupOneForOne是OneForOne的升级版，可管理多组OneForOne的进程。
+##方法
+qpm\supervisor\Supervisor::oneForOne($config)
+##使用场景
+MultiGroupOneForOne是OneForOne的升级版，可管理多组OneForOne的进程。
 MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
 
 # TaskFactoryMode
 任务工厂模式，任务由指定的工厂方法产生。
 
-**方法** qpm\supervisor\Supervisor::taskFactoryMode($config)
-**使用场景** 每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
-**配置字段**
+##方法
+qpm\supervisor\Supervisor::taskFactoryMode($config)
+##使用场景
+每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
+##配置字段
 *factoryMethod callable 用于生成任务对象 或 callable的工厂方法。
     factoryMethod 返回值可以是 qpm\process\Runnable 或 callable
 * quantity
