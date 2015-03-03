@@ -30,10 +30,11 @@ PHP 是强大的web开发语言，以至于大家常常忘记PHP 可以用来开
 0.1是QPM 对外发布的第一个stable 版本，在这个版本里，实现了fork的面向对象的写法，极大的简化了fork代码的可读性；同时实现了一系列Supervisor的用法,可以帮助开发者编写健壮的多进程程序。
 在未来的版本里，计划逐步开发出信号处理和跨进程通迅的模块。
 
-#例子
+#教程
 * [[使用qpm\process创建daemon程序]]
 * [[使用Supervisor创建multi-process多进程程序]]
-* [[使用Pidfile]]
+* [[使用Supervisor::taskFactoryMode()实现基于队列的并行任务处理程序]]
+* [[使用Pidfile]] 防止进程重复启动
 
 #参考
 * [[Supervisor配置参考]]
