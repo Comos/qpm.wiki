@@ -1,5 +1,5 @@
 # 概览
-QPM全名是 Quick Process Managment Module for PHP.
+QPM全名是 Quick Process Management Framework for PHP.
 PHP 是强大的web开发语言，以至于大家常常忘记PHP 可以用来开发健壮的命令行（CLI）程序以至于daemon程序。
 而编写daemon程序免不了与各种进程管理打交道。QPM正式为简化进程管理而开发的类库。
 
@@ -31,6 +31,7 @@ PHP 是强大的web开发语言，以至于大家常常忘记PHP 可以用来开
 在未来的版本里，计划逐步开发出信号处理和跨进程通迅的模块。
 
 #教程
+* [[安装和使用QPM]]
 * [[使用qpm\process创建daemon程序]]
 * [[使用Supervisor创建multi-process多进程程序]]
 * [[使用Supervisor::taskFactoryMode()实现基于队列的并行任务处理程序]]
