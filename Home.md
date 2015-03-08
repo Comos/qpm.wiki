@@ -36,6 +36,7 @@ PHP 是强大的web开发语言，以至于大家常常忘记PHP 可以用来开
 * [[使用Supervisor创建multi-process多进程程序]]
 * [[使用Supervisor::taskFactoryMode()实现基于队列的并行任务处理程序]]
 * [[使用Pidfile]] 防止进程重复启动
+* [[使用日志，接入第三方日志]]
 
 #参考
 * [[Supervisor配置参考]]
