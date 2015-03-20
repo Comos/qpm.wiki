@@ -62,3 +62,7 @@ qpm\supervisor\Supervisor::taskFactoryMode($config)
     类型 integer
     默认1
     并发数量。
+* timeout
+    类型 integer
+    默认 -1 表示无超时设置
+    子进程超时时间，单位为秒，如超过指定时间，子进程将被杀死。
