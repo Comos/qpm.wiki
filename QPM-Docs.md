@@ -1,4 +1,4 @@
-Overview
+# Overview
 
 QPM’s full name is Quick Process Management Framework in PHP.
 PHP is so powerful in web development, that people always forget that it could be used to write strong CLI programs, even the daemon programs.
@@ -23,13 +23,17 @@ $config = [
  ['worker'=>$worker1],
  ['worker'=>$worker2, 'quantity'=>2]
 ];
-/* The worker1 would run in a child process.
+/* 
+   The worker1 would run in a child process.
    At the same time, the worker2 would run in other two child processes concurrently.
    As a worker exits, a same worker would be started, again and again. 
-   It’s just the one-for-one mode. */
+   It’s just the one-for-one mode. 
+*/
 Comos\Qpm\Supervision\Supervisor::multiGroupOneForOne($config)->start();
 ```
 QPM capsulates the pcntl_fork() as OOP style to promote readability.
 As for the supervisor, could help developers writing rubest multi-process programs easily.
 
 In future versions, we plan to add signal handling and cross-process communication modules. 
+
+# Guides
