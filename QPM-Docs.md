@@ -37,3 +37,4 @@ As for the supervisor, could help developers writing rubest multi-process progra
 In future versions, we plan to add signal handling and cross-process communication modules. 
 
 # Guides
+* [[Getting Started]]
