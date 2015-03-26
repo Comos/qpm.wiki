@@ -12,3 +12,10 @@
 
 ##旧版本
 * [[文档-v0.3]]
+
+***
+
+[English Docs](https://github.com/Comos/qpm/wiki/QPM-Docs)
+
+##Guides
+* [[Getting Started]]
