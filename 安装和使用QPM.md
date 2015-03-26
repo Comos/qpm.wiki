@@ -24,16 +24,16 @@ mv composer.phar /usr/local/bin/composer
 ```json
     { 
       "require": {
-        "monolog/monolog": "1.0.*",
-        "comos/qpm":"0.3.*"
+        "monolog/monolog": "~1.0",
+        "comos/qpm":"~1.0"
       }
     }
 ```
 其中 
 ```
-"comos/qpm":"0.3.*"
+"comos/qpm":"~1.0"
 ```
-表示依赖 comos/qpm 0.3.x版本。
+表示依赖 comos/qpm 1.0.x版本。
 
 ### 3) 安装QPM
 
@@ -46,7 +46,7 @@ mv composer.phar /usr/local/bin/composer
 ```php
 <?php
 require __DIR__.'/vendor/autoload.php';
-$pid = qpm\process\Process::current()->getPid();
+$pid = Comos\Qpm\Process\Process::current()->getPid();
 echo "PID: $pid\n";
 ```
 执行 php test.php，终端输出 PID: 11210 (进程号)。
@@ -56,11 +56,11 @@ echo "PID: $pid\n";
 
 ### 1) 从github releases 下载最新稳定版本。
 
-例如 [0.3.0版本](https://github.com/Comos/qpm/archive/0.3.0.tar.gz)。
+例如 [1.0.0版本](https://github.com/Comos/qpm/archive/v1.0.0.tar.gz)。
 
 ### 2) 解压到项目目录。
 
-    tar zxvf 0.3.0.tar.gz
+    tar zxvf v1.0.0.tar.gz
 
 ### 3) 注册自己编写的autoloader并运行。
 
@@ -70,7 +70,7 @@ echo "PID: $pid\n";
     <?php
     spl_autoload_register(function ($class) {
         $prefix = 'qpm\\';
-        $baseDir = __DIR__ . '/qpm-0.3.0/library';
+        $baseDir = __DIR__ . '/qpm-1.0.0/library';
         $len = strlen($prefix);
         if (strncmp($prefix, $class, $len) !== 0) {
             return;
@@ -82,7 +82,7 @@ echo "PID: $pid\n";
         }
     });
     
-    $pid = qpm\process\Process::current()->getPid();
+    $pid = Comos\Qpm\Process\Process::current()->getPid();
     echo "PID: $pid\n";
 ```
 执行 php test1.php，终端输出 PID: 11210 (进程号)。
