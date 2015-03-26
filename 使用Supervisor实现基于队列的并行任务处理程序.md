@@ -19,22 +19,22 @@
 我们将其命名为 SpiderTaskFactory，SpdierTaskFactory 的工厂方法fetchTask 正常返回 Runnable的子类的实例。当碰到END或文件结束，则throw StopSignal，这样程序就会终止。
 
 以下是组装 Supervisor 并执行的代码片段。完整的例子见：[spider_task_factory.php](https://github.com/Comos/qpm/blob/master/examples/spider_task_factory.php)
-
+```php
     //如果没有从参数指定输入，把spider_task_factory_data.txt作为数据源
     $input = isset($argv[1]) ? $argv[1] : __DIR__.'/spider_task_factory_data.txt';
     
     $spiderTaskFactory = new SpiderTaskFactory($input);
     $config = [
 		//指定taskFactory对象和工厂方法
-		'factoryMethod'=>[$spiderTaskFactory, 'fetchTask'],
+		'factory'=>[$spiderTaskFactory, 'fetchTask'],
 		//指定最大并发数量为3
 		'quantity' => 3,
     ];
     //启动Supervisor
-    qpm\supervisor\Supervisor::taskFactoryMode($config)->start();
-
+    Comos\Qpm\Supervision\Supervisor::taskFactoryMode($config)->start();
+```
 SpiderTaskFactory 的实现如下：
-
+```
     /**
      * 任务工厂，必须实现 fetchTask方法。
      * 该方法正常返回
@@ -52,11 +52,11 @@ SpiderTaskFactory 的实现如下：
 	public function fetchTask() {
 		while (true) {
 			if (feof($this->_fh)) {
-				throw new qpm\supervisor\StopSignal();
+				throw new Comos\Qpm\supervisor\StopSignal();
 			}
 			$line = trim(fgets($this->_fh));
 			if ($line == 'END') {
-				throw new qpm\supervisor\StopSignal();
+				throw new Comos\Qpm\supervisor\StopSignal();
 			}
 			
 			if (empty($line)) {
@@ -69,14 +69,14 @@ SpiderTaskFactory 的实现如下：
 		return new SpiderTask($line);
 	}
     }
-
+```
 SpiderTask 的实现如下：
-
+```php
     /**
      * 在子进程中执行任务的类
-     * 必须实现 qpm\process\Runnable 接口
+     * 必须实现 Runnable 接口
      */
-    class SpiderTask implements qpm\process\Runnable {
+    class SpiderTask implements Comos\Qpm\Process\Runnable {
 	private $_target;
 	
 	public function __construct($target) {
@@ -98,5 +98,5 @@ SpiderTask 的实现如下：
 		return __DIR__.'/_spider/'.$filename.'.html';
 	}
     }
-
+```
 真实的生产环境，用队列替换文件输入，即可实现持久运行的生产者／消费者模型的程序。
