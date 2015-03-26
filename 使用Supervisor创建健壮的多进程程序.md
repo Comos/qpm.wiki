@@ -11,7 +11,7 @@ Supervisor 是监控者的意思，QPM中的Supervisor 用于帮助开发者快�
 
 例子1: 使用Supervisor创建 1:3的 执行相同任务的进程树。
 
-    require_once 'qpm/supervisor/Supervisor.php';
+```php
     //准备子进程要执行的任务：每个子进程每隔1秒打印一次PID，共打印10次
     $run = function() {
         $i = 10;
@@ -23,8 +23,8 @@ Supervisor 是监控者的意思，QPM中的Supervisor 用于帮助开发者快�
     //准备supervisor配置：执行子进程任务函数 和 并发的子进程数量。
     $config = ['runnableCallback'=>$run, 'quantity'=>3];
     //创建Supervisor并启动。
-    qpm\supervisor\Supervisor::oneForOne($config)->start();
-
+    Comos\Qpm\Supervision\Supervisor::oneForOne($config)->start();
+```
 产生的进程树如下：
 
         \-+= 37063 php one_for_one_supervision.php
