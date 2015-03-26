@@ -1,7 +1,7 @@
 编写Daemon程序时，我们可以使用一个PID文件标记进程是否已经被创建，防止进程被重复启动，PID文件同时记录了进程号，以便于向进程发送信号。QPM中的pidfile正是用来管理PID文件的模块。
 
 例子：
-#pid_main.php
+pid_main.php
 
 ```php
     <?php
@@ -17,7 +17,7 @@
 Fatal error: Uncaught exception 'Comos\Qpm\Pid\Exception' with message 'process exists, no need to start a new one' in ...Comos/Qpm/Pid/Manager.php:41
 
 此外，Manager 还有getProcess 方法。
-#pid_check.php
+pid_check.php
 ```php
     <?php
      $man = new Comos\Qpm\Pid\Manager(__DIR__.'/pid_main.php.pid');
