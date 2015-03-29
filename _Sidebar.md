@@ -19,3 +19,4 @@
 
 ##Guides
 * [[Getting Started]]
+* [[Create a daemon with Qpm/Process]]
