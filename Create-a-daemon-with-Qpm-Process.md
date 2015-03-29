@@ -29,7 +29,7 @@ A common solution contains following steps:
 A implementor with QPM looks like following(or see the example script in [daemon.php](https://github.com/Comos/qpm/blob/master/examples/daemon.php)).
 
 ```php
- use Comos\Qpm\process\Process;
+ use Comos\Qpm\Process\Process;
 
  //define the main working process.
  function work() {
