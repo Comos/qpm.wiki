@@ -20,6 +20,7 @@ But in the CLI mode, process would keep running until a termination signal is re
 In a Unix environment, the parent process of a daemon is often, but not always, the init process. A daemon is usually either created by a process forking a child process and then immediately exiting, thus causing init to adopt the child process, or by the init process directly launching the daemon. In addition, a daemon launched by forking and exiting typically must perform other operations, such as dissociating the process from any controlling terminal (tty). 
 
 A common solution contains following steps:
+
 1. Start the process.
 2. Fork a child process.
 3. Let the child run in the background. (posix_setsid())
