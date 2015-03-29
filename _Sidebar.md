@@ -20,3 +20,4 @@
 ##Guides
 * [[Getting Started]]
 * [[Create a daemon with Qpm/Process]]
+* [[Create Robust Multiprocess Programs with Supervisor]]
