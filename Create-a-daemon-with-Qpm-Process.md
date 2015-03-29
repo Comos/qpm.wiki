@@ -34,7 +34,7 @@ A implementor with QPM looks like following(or see the example script in [daemon
  //define the main working process.
  function work() {
       while(true) {
-        file_put_contents(__FILE__'.log', date('Y-m-d H:i:s')."\n", FILE_APPEND);
+        file_put_contents(__FILE__.'.log', date('Y-m-d H:i:s')."\n", FILE_APPEND);
         sleep(10);
       };
  }
