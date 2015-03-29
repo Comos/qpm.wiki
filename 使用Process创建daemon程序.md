@@ -24,7 +24,7 @@ Daemon程序又称为守护进程，特点是在后台持续运行，不与控�
     //实际的工作内容
     function work() {
       while(true) {
-        file_put_contents(__FILE__'.log', date('Y-m-d H:i:s')."\n", FILE_APPEND);
+        file_put_contents(__FILE__.'.log', date('Y-m-d H:i:s')."\n", FILE_APPEND);
         sleep(10);
       };
     }
