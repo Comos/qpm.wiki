@@ -69,8 +69,8 @@ echo "PID: $pid\n";
 ```php
     <?php
     spl_autoload_register(function ($class) {
-        $prefix = 'qpm\\';
-        $baseDir = __DIR__ . '/qpm-1.0.0/library';
+        $prefix = 'Comos\\Qpm\\';
+        $baseDir = __DIR__ . '/qpm-1.0.0/src';
         $len = strlen($prefix);
         if (strncmp($prefix, $class, $len) !== 0) {
             return;
