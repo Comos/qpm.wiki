@@ -21,7 +21,7 @@ Supervisor 是监控者的意思，QPM中的Supervisor 用于帮助开发者快�
         }
     };
     //准备supervisor配置：执行子进程任务函数 和 并发的子进程数量。
-    $config = ['runnableCallback'=>$run, 'quantity'=>3];
+    $config = ['worker'=>$run, 'quantity'=>3];
     //创建Supervisor并启动。
     Comos\Qpm\Supervision\Supervisor::oneForOne($config)->start();
 ```
