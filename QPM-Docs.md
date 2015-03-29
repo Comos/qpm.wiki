@@ -38,3 +38,4 @@ In future versions, we plan to add signal handling and cross-process communicati
 
 # Guides
 * [[Getting Started]]
+* [[Create a daemon with Qpm/Process]]
