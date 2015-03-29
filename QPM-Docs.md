@@ -32,7 +32,7 @@ $config = [
 Comos\Qpm\Supervision\Supervisor::multiGroupOneForOne($config)->start();
 ```
 QPM capsulates the pcntl_fork() as OOP style to promote readability.
-As for the supervisor, could help developers writing rubest multi-process programs easily.
+As for the supervisor, could help developers writing robust multi-process programs easily.
 
 In future versions, we plan to add signal handling and cross-process communication modules. 
 
