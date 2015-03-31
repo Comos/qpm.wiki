@@ -29,7 +29,7 @@ PHP 是强大的web开发语言，以至于大家常常忘记PHP 可以用来开
     // 使用multiGroupOneForOne 类型的supervisor 启动任务，意味着同组配置，当一个子进程退出后，会立即重启新的子进程继续执行任务。
     Comos\Qpm\supervision\Supervisor::multiGroupOneForOne($config)->start();
 ```
-QPM提供了fork的面向对象的封装，极大的简化了fork代码的可读性；同时实现了一系列Supervisor的用法,可以帮助开发者编写健壮的多进程程序。
+QPM提供了fork的面向对象的封装，极大的简化了fork代码, 提升了可读性；一系列Supervisor的用法,可以帮助开发者编写健壮的多进程程序。
 在未来的版本里，计划逐步开发出信号处理和跨进程通迅的模块。
 
 #教程
