@@ -22,3 +22,6 @@
 * [[Create a daemon with Qpm/Process]]
 * [[Create Robust Multiprocess Programs with Supervisor]]
 * [[Create a Queue-based Parallel Task Processing Program with Supervisor]]
+
+##References
+* [[Supervision Options]]
