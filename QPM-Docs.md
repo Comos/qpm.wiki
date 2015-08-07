@@ -41,3 +41,6 @@ In future versions, we plan to add signal handling and cross-process communicati
 * [[Create a daemon with Qpm/Process]]
 * [[Create Robust Multiprocess Programs with Supervisor]]
 * [[Create a Queue-based Parallel Task Processing Program with Supervisor]]
+
+#References
+* [[Supervisor Options]]
