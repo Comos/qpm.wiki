@@ -24,4 +24,4 @@
 * [[Create a Queue-based Parallel Task Processing Program with Supervisor]]
 
 ##References
-* [[Supervision Options]]
+* [[Supervisor Options]]
