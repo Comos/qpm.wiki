@@ -21,30 +21,28 @@ QPM has 3 supervision models: One For One, MultiGroupOneForOne and TaskFactory. 
 * The max waiting time after a term signal has been sent to the child process. The unit is second.
 * Default －1.0. It means no time limitation.
 
-# OneForOne 模式下
+# OneForOne Mode
 
-## 调用方法
+## Usage
 
 ```php
-Comos\Qpm\Supervision\Supervisor::oneForOne($config);
+Comos\Qpm\Supervision\Supervisor::oneForOne($options);
 ```
 
-##使用场景
-所有的子进程都使用同一个回调函数或Runnable类。
+## Scenario
+All the child processes use a same callback function or a Runnable class.
 
-
-
-##配置字段
+## Options
 
 ### maxRestartTimes
-* 类型 integer
-* 最大重启次数, 和withInSeconds配合使用。
+* Type integer
+* The max restarting times, often be used in conjunction with ```withInSeconds```
 
 ### withInSeconds
-* 类型 integer
-* 和maxRestartTimes，指示master进程在约定的时间内最大的重启次数。
+* Type integer
+* Often be used in conjunction with maxRestartTimes. Indicates that the child processes could restart specified times in the specified seconds.
 
-**例子1**
+**Example 1**
 ```php
     <?php
     //保持3个子进程并发，在子进程中执行justDoIt 函数
@@ -52,7 +50,7 @@ Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup = Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup->start();
 ```
-**例子2**
+**Example 2**
 ```php
     <?php
     //保持5个子进程并发，在子进程中执行 Foo::run()
@@ -61,9 +59,9 @@ Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup = Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup->start();
 ```
-# MultiGroupOneForOne 模式下
-##方法
-qpm\supervisor\Supervisor::oneForOne($config)
+# MultiGroupOneForOne Mode
+## Useage
+qpm\supervisor\Supervisor::oneForOne($options)
 ##使用场景
 MultiGroupOneForOne是OneForOne的升级版，可管理多组OneForOne的进程。
 MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
