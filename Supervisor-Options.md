@@ -62,11 +62,11 @@ All the child processes use a same callback function or a Runnable class.
 # MultiGroupOneForOne Mode
 ## Useage
 qpm\supervisor\Supervisor::oneForOne($options)
-##使用场景
-MultiGroupOneForOne是OneForOne的升级版，可管理多组OneForOne的进程。
-MultiGroupOneForOne的配置是一个内嵌了若干OneForOne配置的数组。
+## Scenario
+Under MultiGroupOneForOne mode, you can manage one or more ways of OneForOne.
+The parameter of MultiGroupOneForOne is an array which contains one or more OneForOne options.
 
-# TaskFactoryMode 模式下
+# TaskFactoryMode Mode
 任务工厂模式，任务由指定的工厂方法产生。
 
 ##调用方法
