@@ -45,7 +45,7 @@ All the child processes use a same callback function or a Runnable class.
 **Example 1**
 ```php
     <?php
-    //保持3个子进程并发，在子进程中执行justDoIt 函数
+    //The function justDoIt as the worker, to keep 3 child processes.
     $config = ['worker' => 'justDoIt', 'quantity' => 3];
     $sup = Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup->start();
@@ -53,8 +53,8 @@ All the child processes use a same callback function or a Runnable class.
 **Example 2**
 ```php
     <?php
-    //保持5个子进程并发，在子进程中执行 Foo::run()
-    //10秒内最多允许重启100次，否则主进程将异常退出
+    //Foo::run() as the worker function, to keep 5 processes
+    //Allows to restart 100 times in 10 seconds，otherwise the main process would throws an exception.
     $config = ['worker' => 'Foo', 'quantity' => 5, 'maxRestartTimes'=>100, 'withInSeconds'=>10];
     $sup = Comos\Qpm\Supervision\Supervisor::oneForOne($config);
     $sup->start();
@@ -67,15 +67,15 @@ Under MultiGroupOneForOne mode, you can manage one or more ways of OneForOne.
 The parameter of MultiGroupOneForOne is an array which contains one or more OneForOne options.
 
 # TaskFactoryMode Mode
-任务工厂模式，任务由指定的工厂方法产生。
+Under the mode, the tasks would be produced by the task factory.
 
-##调用方法
+## Method
 Comos\Qpm\Supervision\Supervisor::taskFactoryMode($config)
 
-##使用场景
+## Scenario
 每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
 
-##配置字段
+## Options
 
 ### factory callable 用于生成任务对象 或 callable的工厂方法。
 factory 返回值可以是 Comos\Qpm\Process\Runnable 或 callable
