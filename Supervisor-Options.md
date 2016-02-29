@@ -73,9 +73,9 @@ Under the mode, the tasks would be produced by the task factory.
 Comos\Qpm\Supervision\Supervisor::taskFactoryMode($config)
 
 ## Scenario
-每次子进程执行的任务各不相同，须要不同的参数、类或Run函数，因此每次的任务都由任务工厂生成。
+In some scenarios, every child process need different options, classes or running functions, you can use the task factory mode to produce tasks.
 
 ## Options
 
-### factory callable 用于生成任务对象 或 callable的工厂方法。
-factory 返回值可以是 Comos\Qpm\Process\Runnable 或 callable
+### factory callable   The factory method to produce Runnable objects or Callable functions.
+The type of the parameter could be  Comos\Qpm\Process\Runnable or callable
