@@ -1,7 +1,7 @@
 In multitasking computer operating systems, a daemon is a program that runs as a background process, rather than being under the direct control of an interactive user.
 
 The daemon which is programed in PHP always run in CLI mode. It’s very different from the CGI mode.
-In the CGI mode, a life cycle of a script is just a HTTP request, it’s a short time. But the daemons, they often run and have to run a long time.
+In CGI mode, a life cycle of a script is just a HTTP request, it’s a short time. But the daemons, they often run and have to run a long time.
 
 They often run in a infinite loop like bellows.
 
